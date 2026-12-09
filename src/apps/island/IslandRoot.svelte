@@ -8,6 +8,7 @@
   import { payload } from '$lib/registry/payloads';
   import { Spring } from 'svelte/motion';
   import LayoutGrid from '@lucide/svelte/icons/layout-grid';
+  import DesktopEffectSwitch from '$lib/components/DesktopEffectSwitch.svelte';
   import ChevronLeft from '@lucide/svelte/icons/chevron-left';
   import { activityCommands, inTauri, islandCommands, shelfCommands } from '$lib/ipc/commands';
   import { onDragDrop, onIslandDragHover, onIslandHotkey, onIslandPointer, onIslandVisibility } from '$lib/ipc/events';
@@ -286,6 +287,9 @@
       <MediaPlayer np={nowPlaying() ? undefined : playerTrack ?? undefined} source={playerSource ?? playerTrack?.sourceId} active={showPlayer} />
     </div>
   {/if}
+  {#if showPlayer && showSwitcher}
+    <div class="effect-switch"><DesktopEffectSwitch /></div>
+  {/if}
   {#if canReturnToPlayer}
     <button class="switcher return-player" onclick={(event) => { event.stopPropagation(); launcherInitial = null; launcherOpen = false; playerSource = nowPlaying()!.sourceId; }}>{t('music.backToPlayer')}</button>
   {/if}
@@ -378,6 +382,7 @@
   }
   .content.withSwitcher { top: var(--island-switcher-h); }
   .player-content[hidden] { display: none; }
+  .effect-switch { position: absolute; top: var(--sp-2); left: var(--sp-6); }
   .return-player { left: var(--sp-6); right: auto; }
   .switcher {
     position: absolute;

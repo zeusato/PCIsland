@@ -10,6 +10,18 @@
 
 ## 2. Snapshot
 
+**2026-12-09 · v0.1.9.** Desktop giữ được tiếng gõ ngắn giữa hai lần gửi phổ, ba mẫu nghệ thuật thích ứng tốc độ theo nhịp và nhạt theo đúng dải tần vừa yếu đi. Phổ màu có thân trong, viên đỉnh rơi có gia tốc. Công tắc trên Island dùng chung trạng thái với trang Nhạc.
+
+Đã cài v0.1.9 trên máy và phát WAV trong hồ sơ thử riêng. Cả bốn mẫu vẽ trên WebView gắn với desktop, viên đỉnh tách khi cột hạ, công tắc ở ba trạng thái Island đồng bộ với trang Nhạc khi phát hoặc rảnh. Đã xác minh SHA-256 của bộ cài và gói portable. Kết quả đo theo cao độ và tốc độ nằm trong [đặc tả F15, mục B10](modules/lyrics-visualizer.md#b10-kiểm-thử).
+
+**2026-12-09 · v0.1.8.** Sửa nền đen quanh Island trong CSS đóng gói. Trang Nhạc có bốn kiểu dâng từ taskbar theo phổ thật gồm Ánh sáng dâng từ taskbar, Gợn sóng, Bụi sao và Phổ màu. Các máy từng chọn một trong bảy mẫu hình nền đã bỏ sẽ chuyển về mẫu ánh sáng mặc định.
+
+Đã cài v0.1.8 trên máy và kiểm tra bằng WAV. Khi có nhạc, 18/18 điểm ngoài viên thuốc trong cửa sổ Island hiển thị đúng màu nền đối chứng, so với 0/18 ở v0.1.7. Đã đọc bốn lựa chọn ở trang Nhạc, xác nhận cả bốn vẽ khi phát và đóng lớp khi tạm dừng. Mẫu ánh sáng đã đo thêm trên desktop do Windows ghép.
+
+**2026-12-09 · Hiệu ứng nhạc v0.1.7.** Trang Nhạc cho bật tám hiệu ứng trên lớp hình nền của màn hình chính và nhớ lựa chọn. Mẫu mặc định phát ánh sáng từ taskbar lên trên. Desktop nhận 16 dải phổ âm thanh hệ thống khi media hub báo đang phát. Xem [đặc tả F15](modules/lyrics-visualizer.md).
+
+Đã dùng file WAV riêng để kiểm tra app 0.1.7 trong thư mục cài đặt, với dữ liệu kiểm thử cách ly. Cả tám hiệu ứng vẽ trên lớp Explorer 1920 × 1152. Kiểm tra vị trí dưới icon, bỏ qua đầu vào, lấy ảnh thu nhỏ của nền Windows và thu hồi lớp khi tạm dừng đều đạt.
+
 **Groq v0.1.6** dùng biến môi trường người dùng Windows `GROQ_API_KEY` khi chạy. Bước build không nhúng khóa. Quyết định này thay cấu hình Groq của các bản trước theo ADR-025.
 
 **2026-11-03 · Video YouTube:** trình phát nổi ưu tiên bản tiếng Việt khi mở video. Nếu có nhiều ngôn ngữ, người xem đổi ở thanh trên và tiếp tục từ vị trí hiện tại. Đã đối chiếu track Việt và Anh trên video YouTube công khai `0e3GPea1Tyg` bằng yt-dlp.
@@ -36,11 +48,11 @@ Kiểm tra bổ sung Dọn dẹp: 194 Rust đạt (1 smoke native mặc định 
 
 | Mục | Giá trị |
 |---|---|
-| Cập nhật lần cuối | 2026-11-03 |
+| Cập nhật lần cuối | 2026-12-09 |
 | Phase | **P1–P3 đã code đủ đặc tả** (trừ P4: F32–F34, F40–F44); chưa qua kiểm thử tay, Gate G0 chưa đóng |
-| Phiên bản | [v0.1.6](https://github.com/zeusato/PCIsland/releases/tag/v0.1.6) bổ sung chọn ngôn ngữ, chất lượng YouTube và tự cập nhật PCisland. [Ghi chú phát hành](releases/v0.1.6.md). |
+| Phiên bản | [v0.1.9](https://github.com/zeusato/PCIsland/releases/tag/v0.1.9) có bốn hiệu ứng từ taskbar và công tắc trên Island. [Ghi chú phát hành](releases/v0.1.9.md). |
 | Code | Nhánh `main` trên https://github.com/zeusato/PCIsland |
-| Kiểm tra | 97 test frontend, 274 test Rust đạt, 4 ignored. Svelte/ESLint, i18n 585 khóa, fmt và Clippy đạt. Đã phát 4K trong Edge với luồng YouTube thật. |
+| Kiểm tra | 125 test frontend và 281 test Rust đạt, 6 bài native mặc định bỏ qua. Svelte/ESLint, i18n 596 khóa, fmt và Clippy đạt. |
 | Gói phát hành | Bộ cài NSIS, ZIP portable và hai tệp SHA-256 theo quy ước trong `scripts/package-release.ps1`. Bản v0.1.5 trở xuống cần nâng cấp thủ công lên v0.1.6 một lần. |
 | Đang chặn | Không. SoundCloud đã đăng nhập/phát lại được (2026-11-02), tìm kiếm bật lại theo ADR-021; vẫn không tự thử lặp hoặc vượt challenge |
 
@@ -68,7 +80,7 @@ Quy trình build mới: dùng `pnpm build:exe` / `pnpm build:app` để tự d�
 | F12 | Web player | 🟡 | Zing resume/queue/tìm→phát đã thử native. Spotify/SoundCloud có queue, repeat, tìm kiếm theo trace 2026-11-02 (ADR-021), mới có test logic; chủ dự án tự nghiệm thu |
 | F13 | Radio / stream | ✅ | Chỉ stream HTTP trực tiếp; HLS mở bằng trình duyệt |
 | F14 | Lời bài hát | ✅ | — |
-| F15 | Visualizer thật | ✅ | — |
+| F15 | Visualizer thật | ✅ | Island và bốn mẫu từ taskbar dùng chung WASAPI. Bật tắt trên Island hoặc trang Nhạc, chọn mẫu ở trang Nhạc. |
 | F20–F22 | Hẹn giờ, bấm giờ, Pomodoro | ✅ | — |
 | F23 | Focus mode | ✅ | — |
 | F24 | Nhắc việc | ✅ | Toast dùng AUMID của PowerShell khi chạy portable/dev |
@@ -90,6 +102,8 @@ Quy trình build mới: dùng `pnpm build:exe` / `pnpm build:app` để tự d�
 6. Visualizer, toast, thumbnail, kéo file ra ngoài, nhớ vị trí cửa sổ mới chỉ chạy qua test logic + build; chưa test tay.
 
 ## 3. Việc tiếp theo
+
+- Nghe lại với bài có chuyển nốt, trống dồn và đoạn ngân trên hình nền của chủ dự án. Thử thêm ở độ phân giải 4K và khi dùng Win+D.
 
 - Nghiệm thu nghe trực tiếp trên cửa sổ nổi với video `0e3GPea1Tyg`. Kiểm tra tiếng Việt lúc mở, đổi sang tiếng Anh khi đang phát và khi tạm dừng, rồi đổi chất lượng.
 - Thử link `fqRHIWElMBk&t=279s` từ 4:39, chọn 1440p rồi 2160p và trở lại Tự động. Kiểm tra ngôn ngữ và vị trí sau mỗi lần đổi.
@@ -142,6 +156,8 @@ Theo thứ tự. Đánh dấu `[x]` khi xong và thêm việc mới phát sinh v
 - [x] Đóng gói v0.1.1: bộ cài, portable chỉ chứa exe/README/data marker, hai file SHA256; cập nhật README và release notes theo yêu cầu push + release.
 
 ## 4. Câu hỏi mở
+
+F15 còn cần nghiệm thu độ mượt ở 4K, khi đổi DPI, cấu hình nhiều màn hình và khi Explorer tự khởi động lại. Độ trễ cảm nhận khi ghép với loa hoặc tai nghe Bluetooth còn phụ thuộc thiết bị phát.
 
 Video dùng iframe dự phòng vẫn do trình phát nhúng của YouTube quản lý ngôn ngữ.
 
@@ -203,6 +219,14 @@ Sổ rủi ro đầy đủ ở [00 §8](00-vision-scope.md#8-sổ-rủi-ro). Nh�
 | R10 Virtual desktop | P0.4 |
 
 ## 7. Nhật ký phiên
+
+- 2026-12-09 · Đóng gói v0.1.9 cho Windows x64. Hai gói NSIS và portable được đối chiếu với bản đã thử trên máy và có SHA-256 đi kèm để kiểm tra khi nâng cấp.
+
+- 2026-12-09 · Codex điều chỉnh bộ phân tích liên tục và tốc độ ba mẫu theo nhịp, giảm ánh sáng theo từng dải, làm lại cột và viên đỉnh rơi của Phổ màu, thêm công tắc trên Island.
+
+- 2026-12-09 · Codex sửa khung đen 480 × 264 quanh Island do thứ tự nạp CSS ở bản đóng gói. Làm mềm dải sáng và bổ sung Gợn sóng, Bụi sao, Phổ màu. ADR-027 ghi nhận việc bỏ các mẫu và quyền đọc ảnh nền của v0.1.7.
+
+- 2026-12-09 · Codex: triển khai F15 trên desktop, tám mẫu nhận phổ thật từ cùng một luồng WASAPI. Bổ sung kiểm tra khoảng lặng, định tuyến khung, hướng chuyển động từ taskbar và vị trí cửa sổ dưới icon.
 
 - 2026-11-03 · Codex: chủ dự án duyệt phát hành v0.1.6 với khóa riêng từng máy. Đổi worker, thông báo thiếu khóa và hướng dẫn nâng cấp. Tag của bản nháp cần trỏ tới commit chứa thay đổi này.
 

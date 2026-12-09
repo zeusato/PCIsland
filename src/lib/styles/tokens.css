@@ -23,6 +23,10 @@
   --c-accent-deep: #e04e0b;
   --c-accent-soft: rgba(255, 106, 26, 0.14);
   --c-glow: rgba(255, 106, 26, 0.45);
+  /* Transmitted light and pearl highlights in the wallpaper visualizer. */
+  --c-light-violet: #a495e0;
+  --c-light-jade: #85dbc9;
+  --c-light-pearl: #fff0da;
   /* Video window control bars over moving pictures */
   --c-video-scrim: rgba(0, 0, 0, 0.62);
   --c-scrim: rgba(0, 0, 0, 0.55);

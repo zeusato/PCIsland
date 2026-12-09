@@ -32,12 +32,20 @@
   --c-accent-soft:   rgba(255, 106, 26, 0.14);  /* nền chọn, chip */
   --c-glow:          rgba(255, 106, 26, 0.45);
 
+  /* Ánh sáng dâng từ taskbar: thân vệt tím/ngọc, điểm sáng ở ngọn.
+     Các vệt ấm dùng --c-accent-bright theo màu nhấn người dùng chọn. */
+  --c-light-violet: #A495E0;
+  --c-light-jade:   #85DBC9;
+  --c-light-pearl:  #FFF0DA;
+
   /* Trạng thái (dùng tiết kiệm) */
   --c-success: #34D399;
   --c-warning: #FBBF24;
   --c-danger:  #F43F5E;
 }
 ```
+
+Các hiệu ứng từ taskbar dùng tím, ngọc, ngọc trai và màu nhấn hiện tại. Nếp sáng, cung sóng và hạt sao có mép mờ, giảm màu theo dải tần tạo ra chúng. Phổ màu trải dải màu từ trái sang phải. Mỗi cột có vai tròn và trong dần về chân, viên sáng trên đỉnh tách ra khi cột hạ đột ngột. Công tắc hình lấp lánh trên Island dùng màu nhấn khi bật, cùng trạng thái với công tắc trang Nhạc.
 
 **Luật màu:**
 - Chữ ký “by Zeusato” trên lưới launcher là ngoại lệ trang trí theo yêu cầu: cam cố định `--c-signature: #ff8a45`, glow nhẹ 6/12 px; chữ nghiêng 12 px, weight 400, tracking 0.06em. Hiệu ứng opacity 0.8–1 chỉ chạy hai nhịp khi hiện, tắt với giảm chuyển động.

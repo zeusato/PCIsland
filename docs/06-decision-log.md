@@ -324,6 +324,19 @@
 - **Ngày:** 2026-11-03 · **Trạng thái:** Accepted. Thay phần nhúng khóa Groq của ADR-020 theo xác nhận của chủ dự án.
 - Từ v0.1.6, worker native lấy khóa từ biến môi trường `GROQ_API_KEY` của tiến trình khi chạy. Quá trình build không đọc khóa từ môi trường hoặc `.env`. IPC chỉ cung cấp trạng thái đã cấu hình. Người chưa đặt khóa vẫn dùng được ghi âm, đánh dấu và xuất clip.
 
+## ADR-026 · Lớp hiệu ứng nhạc trên desktop Windows
+
+- **Ngày** 2026-12-09. **Trạng thái** Đã chọn cho F15.
+- Explorer quản lý thứ tự hình nền và icon. App tạo một WebView2 trong suốt, gắn cửa sổ vào lớp hình nền của Explorer, căn theo vùng làm việc màn hình chính và bỏ qua nhập liệu. Khi không xác nhận được lớp Explorer, app ẩn hiệu ứng và thử lại khi đang phát.
+- Các mẫu nhận chung phổ từ luồng WASAPI của visualizer. Bật/tắt hiệu ứng và đổi mẫu trong trang Nhạc. Khi dừng nhạc, app trả tài nguyên cửa sổ. Mẫu bám đường nét được phép lấy bản thu nhỏ hình nền trên máy.
+- Cần nghiệm thu z-order, click và Win+D trên các bản Explorer khi Windows cập nhật.
+
+## ADR-027 · Bốn hiệu ứng từ taskbar trên một canvas
+
+- **Ngày** 2026-12-09. **Trạng thái** Đã chọn. Thay phần lựa chọn mẫu và đọc ảnh nền của ADR-026.
+- Theo phản hồi trực tiếp trên bản cài v0.1.7, các kiểu hiệu ứng có chung điểm xuất phát ở mép dưới vùng làm việc. Bốn bộ vẽ dùng một canvas 2D trong suốt và 16 dải phổ WASAPI hiện có.
+- Bỏ bộ lấy ảnh thu nhỏ hình nền cùng quyền IPC đi kèm. Explorer tiếp tục ghép lớp hiệu ứng vào hình nền dưới các icon. Khi đọc cài đặt cũ, kiểu đã bỏ chuyển về mẫu ánh sáng mặc định.
+
 ```markdown
 ## ADR-NNN · <Tiêu đề>
 

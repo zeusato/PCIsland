@@ -4,10 +4,10 @@
 use std::sync::OnceLock;
 
 use tokio::sync::mpsc::UnboundedSender;
-use windows::Win32::Foundation::{HWND, RECT};
+use windows::Win32::Foundation::{HWND, POINT, RECT};
 use windows::Win32::Graphics::Gdi::{
     GetMonitorInfoW, HMONITOR, MONITOR_DEFAULTTONULL, MONITOR_DEFAULTTOPRIMARY, MONITORINFO,
-    MonitorFromWindow,
+    MonitorFromPoint, MonitorFromWindow,
 };
 use windows::Win32::UI::Accessibility::{HWINEVENTHOOK, SetWinEventHook, UnhookWinEvent};
 use windows::Win32::UI::Shell::{
@@ -22,6 +22,8 @@ use super::window::{PhysRect, RawHwnd};
 
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct ForegroundState {
+    /// A fullscreen application covers the primary display's wallpaper.
+    pub primary_fullscreen: bool,
     /// A fullscreen app (video, game, slideshow) is in front on the island's monitor.
     pub fullscreen: bool,
     /// A maximized window is in front on the island's monitor.
@@ -43,12 +45,13 @@ pub fn foreground_state(island: RawHwnd) -> ForegroundState {
     // straight from the OS and out-structs are correctly sized locals.
     unsafe {
         let fg = GetForegroundWindow();
-        if fg.is_invalid() || fg == island || is_own_process(fg) || is_shell_window(fg) {
+        if fg.is_invalid() || fg == island || is_shell_window(fg) {
             return ForegroundState::default();
         }
         let island_mon = MonitorFromWindow(island, MONITOR_DEFAULTTOPRIMARY);
         let fg_mon = MonitorFromWindow(fg, MONITOR_DEFAULTTONULL);
-        if fg_mon != island_mon {
+        let primary = MonitorFromPoint(POINT::default(), MONITOR_DEFAULTTOPRIMARY);
+        if fg_mon != island_mon && fg_mon != primary {
             return ForegroundState::default();
         }
         let maximized = IsZoomed(fg).as_bool();
@@ -60,9 +63,12 @@ pub fn foreground_state(island: RawHwnd) -> ForegroundState {
             SHQueryUserNotificationState(),
             Ok(s) if s == QUNS_BUSY || s == QUNS_RUNNING_D3D_FULL_SCREEN || s == QUNS_PRESENTATION_MODE
         );
+        let fullscreen = covers_monitor || quns_busy;
+        let on_island = fg_mon == island_mon && !is_own_process(fg);
         ForegroundState {
-            fullscreen: covers_monitor || quns_busy,
-            maximized,
+            primary_fullscreen: fg_mon == primary && fullscreen,
+            fullscreen: on_island && fullscreen,
+            maximized: on_island && maximized,
         }
     }
 }

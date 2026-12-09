@@ -4,6 +4,7 @@
 pub mod audio_endpoint;
 pub mod autostart;
 pub mod clipboard;
+pub mod desktop_effect;
 pub mod files;
 pub mod foreground;
 pub mod gsmtc;

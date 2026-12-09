@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { NowPlayingDto } from '$lib/ipc/bindings/NowPlayingDto';
   import Music from '@lucide/svelte/icons/music';
+  import DesktopEffectSwitch from '$lib/components/DesktopEffectSwitch.svelte';
   import { bars, fresh, viz } from '$lib/stores/visualizer.svelte';
   import { now, useTicker } from '$lib/stores/clock.svelte';
   import { positionAt } from '../store.svelte';
@@ -34,6 +35,7 @@
       <i style:transform={real ? `scaleY(${Math.max(0.15, real[i] ?? 0)})` : undefined}></i>
     {/each}
   </span>
+  <DesktopEffectSwitch compact />
 </div>
 
 <style>

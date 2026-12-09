@@ -53,11 +53,15 @@ export async function startLiveStores(): Promise<void> {
   if (started || !inTauri) return;
   started = true;
   let shelfRevision = 0;
+  let settingsRevision = 0;
   await Promise.all([
     onIslandState((s) => {
       if (newer(live.island, s)) live.island = s;
     }),
-    onSettings(applySettings),
+    onSettings((s) => {
+      settingsRevision++;
+      applySettings(s);
+    }),
     onTimerState((s) => {
       if (newer(live.timer, s)) live.timer = s;
     }),
@@ -76,6 +80,7 @@ export async function startLiveStores(): Promise<void> {
     }),
   ]);
   const shelfAtRequest = shelfRevision;
+  const settingsAtRequest = settingsRevision;
   const [island, settings, timer, player, lyrics, shelf] = await Promise.all([
     activityCommands.getState(),
     settingsCommands.get(),
@@ -85,7 +90,7 @@ export async function startLiveStores(): Promise<void> {
     shelfCommands.list(),
   ]);
   if (newer(live.island, island)) live.island = island;
-  applySettings(settings);
+  if (settingsRevision === settingsAtRequest) applySettings(settings);
   if (newer(live.timer, timer)) live.timer = timer;
   if (newer(live.player, player)) live.player = player;
   live.lyrics = lyrics;

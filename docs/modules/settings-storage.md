@@ -152,3 +152,5 @@ Không có.
 | 2026-11-01 | Thêm mục `video` (`engine`, `maxHeight`, `defaultWidth`, `autoUpdateTools`) và phím tắt `app.shortcuts.videoOpen` = `Ctrl+Alt+V` |
 | 2026-11-02 | Thêm `island.hiddenActions` (mảng ID ô launcher bị tắt, validate ký tự/độ dài/trùng) |
 | 2026-11-02 | Thêm `pomodoro.focusSoundPacks` (ID gói nhạc, cùng validate với `island.hiddenActions`) và `app.welcomeDone` (hộp chào lần đầu) |
+| 2026-12-09 | Thêm `visualizer.desktopEffect` và `visualizer.desktopPreset`. Cấu hình cũ nhận giá trị mặc định tắt và mẫu `taskbar`; giá trị kiểu hiệu ứng không được nhận diện cũng trở về `taskbar`. Cửa sổ desktop nhận thay đổi cài đặt trong lúc phát. |
+| 2026-12-09 | v0.1.8 chấp nhận các kiểu `taskbar`, `ripples`, `stardust` và `bars`. Các kiểu đã bỏ ở v0.1.7 dùng lại `taskbar` khi đọc cấu hình. |

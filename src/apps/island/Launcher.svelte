@@ -6,6 +6,7 @@
   import { quickActions, type QuickAction } from '$lib/registry/quickActions.svelte';
   import { islandInteraction } from '$lib/components/islandInteraction';
   import { live } from '$lib/stores/live.svelte';
+  import DesktopEffectSwitch from '$lib/components/DesktopEffectSwitch.svelte';
   const { fit } = islandInteraction();
 
   let { initial = null, onclose, onopen }: { initial?: string | null; onclose?: () => void; onopen?: () => void } = $props();
@@ -54,6 +55,7 @@
     {:else}
       <span class="title tabular">{time}</span>
       <span class="date">{date}</span>
+      <div class="effect-switch"><DesktopEffectSwitch /></div>
     {/if}
   </div>
 
@@ -90,6 +92,7 @@
     align-items: baseline;
     gap: var(--sp-4);
   }
+  .effect-switch { margin-left: auto; align-self: center; }
   .signature {
     align-self: flex-end;
     padding-right: var(--sp-2);

@@ -35,6 +35,8 @@ pub enum AppEvent {
     SessionLocked(bool),
     /// Island window hidden (fullscreen app, user hidden, locked).
     IslandHidden(bool),
+    /// A fullscreen foreground application covers the primary desktop.
+    PrimaryFullscreen(bool),
     NowPlayingChanged(Option<NowPlayingDto>),
     #[allow(
         dead_code,

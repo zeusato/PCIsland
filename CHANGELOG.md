@@ -1,5 +1,23 @@
 # Lịch sử phát hành
 
+## 0.1.9 · 2026-12-09
+
+- Bắt các tiếng gõ ngắn giữa hai khung hình. Ánh sáng, Gợn sóng và Bụi sao nhạt theo đúng dải tần vừa giảm. Tốc độ đi lên theo khoảng cách giữa các nhịp thực tế.
+- Phổ màu có thân cột thuôn, trong dần về chân. Khi cột tụt nhanh, viên sáng ở đỉnh tách ra, rơi có gia tốc và được cột đón lại ở nhịp sau.
+- Có thể bật hoặc tắt hiệu ứng ngay trên Island bằng nút hình lấp lánh. Trạng thái đồng bộ với trang Nhạc và giữ kiểu hiệu ứng đang chọn.
+
+[Ghi chú phát hành và hướng dẫn nâng cấp](docs/releases/v0.1.9.md).
+
+## 0.1.8 · 2026-12-09
+
+- Sửa khung đen 480 × 264 phía sau Island trong bản đóng gói. Vùng quanh viên thuốc hiển thị lại nội dung bên dưới.
+- Làm lại ánh sáng dâng từ taskbar. Các dải cong có mép mờ, hòa màu ở vùng giao nhau và chuyển động liên tục giữa các mẫu âm thanh.
+- Trang Nhạc còn bốn kiểu từ taskbar. Ba kiểu mới là Gợn sóng, Bụi sao và Phổ màu với cột phổ trầm–cao cùng vạch giữ đỉnh. Bảy kiểu hình nền cũ tự chuyển về Ánh sáng dâng từ taskbar khi nâng cấp.
+
+## 0.1.7 · 2026-12-09
+
+- Trang Nhạc có tám hiệu ứng trên hình nền màn hình chính. Mẫu mặc định phát ánh sáng từ taskbar lên trên. Các mẫu dùng phổ âm trầm, dải giai điệu, tiếng gõ và âm cao của âm thanh đang phát. Công tắc hiệu ứng mặc định tắt.
+
 ## 0.1.6 · 2026-11-03
 
 - Trình phát YouTube ưu tiên tiếng Việt nếu có, cho đổi ngôn ngữ trong khi xem và giữ lựa chọn khi đổi chất lượng.

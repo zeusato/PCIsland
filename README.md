@@ -2,14 +2,14 @@
 
 Dynamic Island cho Windows. Một "hòn đảo" nhỏ nằm giữa mép trên màn hình, luôn nổi trên cùng, khởi động cùng Windows và chạy ngầm. Nó gom các tương tác nhanh vào một chỗ: nhạc (file trên máy, trang nhạc online, app khác), hẹn giờ, Pomodoro, nhắc việc, ghi chú, kệ file và chỉ báo hệ thống.
 
-> **v0.1.6** bổ sung chọn ngôn ngữ âm thanh YouTube, ưu tiên tiếng Việt và mở các mức chất lượng cao như 1440p/2160p. PCisland tự tải bản cập nhật mới và cài khi thoát. [Ghi chú phát hành](docs/releases/v0.1.6.md).
+> **v0.1.9** có bốn hiệu ứng nhạc dâng từ taskbar. Ánh sáng bám theo từng dải âm và có thể bật/tắt ngay trên Island. [Ghi chú phát hành](docs/releases/v0.1.9.md).
 
 ## Tải và chạy
 
-Tải bản dành cho Windows từ [GitHub Releases](https://github.com/zeusato/PCIsland/releases/tag/v0.1.6).
+Tải bản dành cho Windows từ [GitHub Releases](https://github.com/zeusato/PCIsland/releases/latest).
 
-- **Bộ cài** `PCisland-0.1.6-setup.exe` cài theo tài khoản Windows hiện tại.
-- **Portable** dùng `PCisland-0.1.6-portable.zip`. Giải nén rồi chạy `PCisland.exe`. Thư mục `data` cạnh exe giữ dữ liệu portable.
+- **Bộ cài** `PCisland-0.1.9-setup.exe` cài theo tài khoản Windows hiện tại.
+- **Portable** dùng `PCisland-0.1.9-portable.zip`. Giải nén rồi chạy `PCisland.exe`. Thư mục `data` cạnh exe giữ dữ liệu portable.
 - Mỗi gói có file `.sha256` để đối chiếu bằng `Get-FileHash <tên-file> -Algorithm SHA256`.
 
 Yêu cầu Windows 11 x64 và Microsoft Edge WebView2 Runtime. Khi nâng cấp, thoát bản cũ từ tray trước; giữ nguyên thư mục `data` nếu dùng portable. Bản v0.x chưa ký số. Nếu SmartScreen hiện cảnh báo, chỉ tiếp tục sau khi kiểm tra nguồn tải và SHA256; chọn **More info → Run anyway** để chạy bản đã kiểm tra.

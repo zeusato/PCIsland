@@ -1,6 +1,6 @@
 # Module: Cửa sổ đầy đủ (`ui-main`)
 
-> Trạng thái: Đã code đủ đặc tả, chờ test tay (xem Handoff §2) · Phase: P1 (khung, i18n), P2 (các trang), P3 (theme) · Tính năng: F02, F07, F09 · Cập nhật: 2026-10-31
+> Trạng thái: Đã code đủ đặc tả, chờ test tay (xem Handoff §2) · Phase: P1 (khung, i18n), P2 (các trang), P3 (theme) · Tính năng: F02, F07, F09 · Cập nhật: 2026-12-09
 
 ## 1. Mục đích
 
@@ -71,6 +71,8 @@ Không áp dụng. Trang chủ hiển thị lại các activity đang có dướ
 
 ## 6. IPC
 
+Trang Nhạc có công tắc **Hiệu ứng nhạc trên hình nền** và danh sách **Kiểu hiệu ứng** dùng chung cho các nguồn phát. Hai điều khiển này cập nhật `visualizer.desktopEffect` (mặc định tắt) và `visualizer.desktopPreset` (mặc định `taskbar`) qua `settings_update`. Có thể chọn kiểu trước khi bật hoặc đổi kiểu trong lúc đang phát. Lựa chọn được lưu qua các lần mở app. Xem [đặc tả hiệu ứng hình nền](lyrics-visualizer.md).
+
 Cửa sổ này dùng command của các module khác. Command riêng:
 
 | Command | Chữ ký |
@@ -130,3 +132,6 @@ Cửa sổ này dùng command của các module khác. Command riêng:
 | 2026-11-01 | Gộp Online vào Nhạc; nhãn Nhạc trên máy rõ nguồn file; chọn trang có lịch sử hiện hai hành động. |
 | 2026-11-01 | Thêm trang Video (`#/video`): dán link, trạng thái và cập nhật công cụ yt-dlp; cài đặt video trong trang Cài đặt |
 | 2026-11-02 | Thêm trang Pomodoro (`#/pomodoro`) và Dọn dẹp (`#/maintenance`) vào sidebar; thiết lập Pomodoro, Nhạc tập trung và Dọn dẹp chuyển khỏi Cài đặt. Hộp chào lần đầu trỏ tới trang Video/Pomodoro thay vì Cài đặt. |
+| 2026-12-09 | Trang Nhạc có công tắc hiệu ứng hình nền và bộ chọn tám kiểu, gồm ánh sáng dâng từ taskbar. |
+| 2026-12-09 | v0.1.8 đổi bộ chọn thành bốn kiểu từ taskbar, gồm Ánh sáng dâng từ taskbar, Gợn sóng, Bụi sao và Phổ màu. |
+| 2026-12-09 | v0.1.9 đồng bộ công tắc trên trang Nhạc với nút lấp lánh của Island, kể cả khi mở cửa sổ trong lúc nhận thay đổi. |

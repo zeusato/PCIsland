@@ -1,6 +1,6 @@
 [package]
 name = "pcisland"
-version = "0.1.6"
+version = "0.1.9"
 description = "Dynamic Island for Windows"
 edition = "2024"
 rust-version = "1.85"

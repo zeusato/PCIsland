@@ -28,6 +28,7 @@ export default defineConfig({
         'web-player-toolbar': fileURLToPath(new URL('./web-player-toolbar.html', import.meta.url)),
         video: fileURLToPath(new URL('./video.html', import.meta.url)),
         'note-desktop': fileURLToPath(new URL('./note-desktop.html', import.meta.url)),
+        'desktop-effect': fileURLToPath(new URL('./desktop-effect.html', import.meta.url)),
       },
     },
   },

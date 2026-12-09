@@ -306,6 +306,9 @@ async fn visibility_loop(
             _ = tick.tick() => {}
         }
         let fg = foreground::foreground_state(shared.hwnd);
+        if fg.primary_fullscreen != last_fg.primary_fullscreen {
+            bus.send(AppEvent::PrimaryFullscreen(fg.primary_fullscreen));
+        }
         let locked = crate::platform::foreground::session_locked();
         if locked != was_locked {
             was_locked = locked;

@@ -8,14 +8,18 @@
   import Shuffle from '@lucide/svelte/icons/shuffle';
   import RepeatControl from '../../../features/media/views/RepeatControl.svelte';
   import FileMusic from '@lucide/svelte/icons/file-music';
-    import Card from '$lib/components/Card.svelte';
+  import Card from '$lib/components/Card.svelte';
+  import SettingRow from '$lib/components/form/SettingRow.svelte';
+  import Toggle from '$lib/components/form/Toggle.svelte';
+  import Select from '$lib/components/form/Select.svelte';
+  import { DESKTOP_PRESETS, desktopPreset } from '../../desktop-effect/presetIds';
   import Button from '$lib/components/Button.svelte';
   import { inTauri, playerCommands } from '$lib/ipc/commands';
   import { pickAudioFiles, pickFolder } from '$lib/ipc/dialog';
   import type { Track } from '$lib/ipc/bindings/Track';
   import type { Folder } from '$lib/ipc/bindings/Folder';
   import type { Playlist } from '$lib/ipc/bindings/Playlist';
-  import { live } from '$lib/stores/live.svelte';
+  import { live, updateSettings } from '$lib/stores/live.svelte';
   import { formatDuration } from '$lib/format';
   import { t } from '$lib/i18n/index.svelte';
   import MediaPeek from '../../../features/media/views/Peek.svelte';
@@ -32,6 +36,16 @@
   let scanning = $state(false);
   let message = $state('');
   let newPlaylist = $state('');
+  let effectError = $state(false);
+
+  async function setEffect(patch: { desktopEffect: boolean } | { desktopPreset: string }) {
+    effectError = false;
+    try {
+      await updateSettings('visualizer', patch);
+    } catch {
+      effectError = true;
+    }
+  }
 
   const np = $derived(nowPlaying());
   const player = $derived(live.player);
@@ -79,6 +93,20 @@
 </script>
 
 <h1>{t('main.nav.media')}</h1>
+
+{#if live.settings}
+  <Card>
+    <SettingRow label={t('music.desktopEffect')} hint={t('music.desktopEffectHint')}>
+      <Toggle label={t('music.desktopEffect')} checked={live.settings.visualizer.desktopEffect} onchange={(on) => setEffect({ desktopEffect: on })} />
+    </SettingRow>
+    <SettingRow label={t('music.effectPreset')}>
+      <Select label={t('music.effectPreset')} value={desktopPreset(live.settings.visualizer.desktopPreset)}
+        options={DESKTOP_PRESETS.map(value => ({ value, label: t(`music.effect.${value}`) }))}
+        onchange={(name) => setEffect({ desktopPreset: name })} />
+    </SettingRow>
+    {#if effectError}<p role="alert">{t('music.desktopEffectError')}</p>{/if}
+  </Card>
+{/if}
 
 {#if np}
   <Card title={t('music.nowPlaying')}>

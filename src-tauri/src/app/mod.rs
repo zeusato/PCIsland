@@ -2,6 +2,7 @@
 //! (docs/modules/app-lifecycle.md).
 
 pub mod commands;
+pub mod desktop_effect;
 pub mod main_window;
 pub mod maintenance;
 pub mod shortcuts;

@@ -1,6 +1,6 @@
 # Module: Island window (`island`)
 
-> Trạng thái: Đã code đủ đặc tả, chờ test tay (xem Handoff §2) · Phase: P0 (spike), P1 (lõi), P3 (đa màn hình) · Tính năng: F01, F04, F05 · Cập nhật: 2026-11-01
+> Trạng thái: Đã code đủ đặc tả, chờ test tay (xem Handoff §2) · Phase: P0 (spike), P1 (lõi), P3 (đa màn hình) · Tính năng: F01, F04, F05 · Cập nhật: 2026-12-09
 
 ## 1. Mục đích
 
@@ -29,6 +29,8 @@ Sở hữu cửa sổ island: tạo, đặt vị trí, giữ luôn nổi trên c
 7. **Nhập chữ (ghi chú mới/sửa, thêm ô tick, nhắc việc):** island xin focus; chừng nào editor còn mở thì rời chuột không thu gọn, kể cả ô trống, đã blur hoặc tạm disabled khi lưu. Kiểm tra editor tại thời điểm hết delay để bảo vệ cả form vừa mở khi timer rời chuột đã chạy. Khi lưu/hủy đóng editor, quy tắc hover bình thường áp dụng lại. Input/textarea/contenteditable được nhận diện chung, không cần từng module đăng ký riêng; checkbox, range, nút và trường readonly/hidden không giữ mở.
 
 ## 4. Activity
+
+Khi có nhạc, Island compact có nút lấp lánh cạnh phổ âm. Trong player mở rộng, nút **Hiệu ứng** nằm ở đầu Island. Khi rảnh, nút này xuất hiện cạnh ngày giờ trong launcher. Nút là công tắc truy cập được bằng bàn phím, phản ánh trạng thái `visualizer.desktopEffect` từ backend và giữ lựa chọn kiểu hiệu ứng. Bấm công tắc không ghim hoặc thu gọn player.
 
 Module này không khai báo activity. Nó render những gì hub gửi qua `island://state`.
 
@@ -78,6 +80,7 @@ Alert lớn (Critical) chặn việc thu về compact cho tới khi người dù
 | `MonitorInfo` | `platform/monitor.rs` (trait) | Danh sách màn hình, work area, DPI |
 
 **Tạo cửa sổ:**
+- Trang Island giữ cả `html` và `body` trong suốt dù gói phát hành nạp stylesheet dùng chung sau stylesheet Island. Bảng màu tối của các điều khiển bắt đầu ở `body` để WebView2 giữ nền cửa sổ trong suốt tới tận mép.
 - Tauri `WebviewWindowBuilder` với các thuộc tính: `transparent(true)`, `decorations(false)`, `shadow(false)`, `resizable(false)`, `skip_taskbar(true)`, `always_on_top(true)`, `visible(false)`, kích thước khởi tạo 480×264 logic. `island_set_hit_regions` nới canvas theo đáy region + 16 px, giới hạn 264–616 px; frontend đợi cập nhật region trước morph, gửi region chính xác sau morph để thu canvas. Poller tính khoảng gần theo region mới (ADR-017).
 - Sau khi tạo, platform đặt thêm `WS_EX_NOACTIVATE | WS_EX_TOOLWINDOW` qua `SetWindowLongPtrW` rồi `SetWindowPos(HWND_TOPMOST, SWP_NOACTIVATE…)`.
 
@@ -211,6 +214,7 @@ Không có bảng DB.
 - [ ] Click island không làm mất focus của Notepad đang gõ
 
 **Checklist thủ công (trước mỗi bản phát hành):**
+- [ ] Trên bản đã đóng gói, đặt Island trên nền có màu dễ nhận biết. Ở cả compact và peek, phần ngoài viên thuốc và bóng phải cho thấy nền bên dưới. Kiểm tra lại trong khi hiệu ứng hình nền đang chạy.
 - [ ] Lướt chuột qua island tới tab Chrome: không bung, click trúng tab
 - [ ] YouTube fullscreen, game borderless, trình chiếu PowerPoint: island ẩn
 - [ ] Nhắc việc đến giờ khi đang fullscreen: đúng theo `allow_alert_over_fullscreen`
@@ -229,8 +233,11 @@ Không có. Đã chốt: Q1 (đôi mắt khi rảnh), Q2 (luôn hiện, ở màn
 
 | Ngày | Thay đổi |
 |---|---|
+| 2026-12-09 | Sửa nền đen 480 × 264 quanh pill trong bản đóng gói. Đối chiếu điểm ảnh trong Edge với nền thử: CSS cũ tô `#0b0b0d`, CSS đã build cho thấy đúng màu nền thử ở cả hai thứ tự nạp và trang chính vẫn giữ màu nền tối. |
 | 2026-11-01 | Bỏ hàng điều hướng trống khi rảnh, kéo nội dung lên 28 px; thêm chữ ký neon cam “by Zeusato” ở đáy phải lưới launcher, hiệu ứng hai nhịp và hỗ trợ giảm chuyển động. |
 | 2026-10-31 | Tạo đặc tả |
+| 2026-12-09 | v0.1.9 thêm công tắc hiệu ứng desktop trực tiếp trên Island compact, player mở rộng và màn hình chính của launcher. |
+| 2026-12-09 | Bộ theo dõi cửa sổ foreground phát thêm `PrimaryFullscreen` qua EventBus. Visualizer dùng trạng thái của màn hình chính để nghỉ khi ứng dụng chạy toàn màn hình; ẩn riêng island vẫn cho phép hiển thị hiệu ứng desktop. |
 | 2026-10-31 | Tùy chọn màn hình "theo chuột" (dừng 1 s mới chuyển); phát sự kiện ánh nhìn cho đôi mắt; phát `IslandHidden`/`SessionLocked` lên EventBus; giảm tiến trình renderer |
 | 2026-11-01 | Thêm hide_while_active mặc định false (ADR-014), progress minimal/compact và launcher từ mọi activity; trở lại minimal sau hover/alert. |
 | 2026-11-01 | Launcher cao 220 + hàng điều hướng 28 để xem/tick ghi chú; nút Pomodoro phản ánh trạng thái, toast nằm ngoài nội dung activity để giữ khi activity đổi. |

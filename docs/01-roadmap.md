@@ -99,7 +99,7 @@ Trượt hai tiêu chí đầu thì đánh giá phương án dự phòng Avaloni
 | Mã | Việc | Module |
 |---|---|---|
 | P3.1 | Đa màn hình & DPI | [island](modules/island-window.md) |
-| P3.2 | Lời bài hát + visualizer | [lyrics/visualizer](modules/lyrics-visualizer.md) |
+| P3.2 | Lời bài hát, sóng nhạc trên island và ánh sáng dâng từ taskbar trên desktop | [lyrics/visualizer](modules/lyrics-visualizer.md) |
 | P3.3 | Focus mode | [timer](modules/timer.md) |
 | P3.4 | Nhắc việc bằng câu tiếng Việt (≥ 80 test case) | [reminders](modules/reminders.md) |
 | P3.5 | Ghi chú nhanh | [notes](modules/quick-notes.md) |

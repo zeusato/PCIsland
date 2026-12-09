@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "desktop-effect",
+  "description": "Local desktop visualizer receives spectrum frames and appearance settings.",
+  "windows": ["desktop-effect"],
+  "permissions": [
+    "allow-visualizer-subscribe",
+    "allow-settings-get",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ]
+}

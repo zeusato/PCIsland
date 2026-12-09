@@ -152,6 +152,8 @@ section!(LyricsSettings {
 section!(VisualizerSettings {
     mode: String = "real".into(),
     fps: u32 = 30,
+    desktop_effect: bool = false,
+    desktop_preset: String = "taskbar".into(),
 });
 section!(VideoSettings {
     engine: String = "stream".into(),
@@ -206,6 +208,12 @@ impl Settings {
         p.long_every = p.long_every.clamp(1, 12);
         self.timer.ring_max_sec = self.timer.ring_max_sec.clamp(5, 600);
         self.ui.glow_intensity = self.ui.glow_intensity.clamp(0.0, 1.0);
+        if !matches!(
+            self.visualizer.desktop_preset.as_str(),
+            "taskbar" | "ripples" | "stardust" | "bars"
+        ) {
+            self.visualizer.desktop_preset = "taskbar".into();
+        }
         let v = &mut self.video;
         if !["stream", "embed"].contains(&v.engine.as_str()) {
             v.engine = "stream".into();
@@ -329,7 +337,7 @@ impl SettingsHandle {
             while rx.changed().await.is_ok() {
                 tokio::time::sleep(SAVE_DEBOUNCE).await;
                 let snapshot = rx.borrow_and_update().clone();
-                for label in ["island", "main"] {
+                for label in ["island", "main", "desktop-effect"] {
                     let _ = app.emit_to(label, crate::ipc::events::SETTINGS_CHANGED, &snapshot);
                 }
                 if let Err(err) = save(&path, &snapshot) {
@@ -371,6 +379,39 @@ mod tests {
         assert_eq!(next.island.hover_delay_ms, 800);
         assert_eq!(next.island.idle_display, "clock");
         assert_eq!(next.island.collapse_delay_ms, 400);
+    }
+
+    #[test]
+    fn taskbar_styles_survive_toggling_and_retired_styles_keep_the_effect_enabled() {
+        for (stored, expected) in [
+            ("taskbar", "taskbar"),
+            ("ripples", "ripples"),
+            ("stardust", "stardust"),
+            ("bars", "bars"),
+            ("pearl", "taskbar"),
+            ("contours", "taskbar"),
+            ("caustics", "taskbar"),
+            ("silk", "taskbar"),
+            ("dust", "taskbar"),
+            ("engraving", "taskbar"),
+            ("diffraction", "taskbar"),
+            ("unknown", "taskbar"),
+        ] {
+            let cfg = apply_patch(
+                &Settings::default(),
+                "visualizer",
+                &serde_json::json!({"desktopPreset": stored}),
+            )
+            .unwrap();
+            let cfg = apply_patch(
+                &cfg,
+                "visualizer",
+                &serde_json::json!({"desktopEffect": true}),
+            )
+            .unwrap();
+            assert!(cfg.visualizer.desktop_effect);
+            assert_eq!(cfg.visualizer.desktop_preset, expected);
+        }
     }
 
     #[test]

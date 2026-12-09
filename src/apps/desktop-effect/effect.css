@@ -1,0 +1,17 @@
+html,
+body,
+#light {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+  pointer-events: none;
+}
+#light {
+  position: absolute;
+  inset: 0;
+}
+[hidden] {
+  display: none !important;
+}

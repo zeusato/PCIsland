@@ -111,6 +111,12 @@ pub fn run() {
             let welcome_pending = !settings.get().app.welcome_done;
             let sup = core::supervisor::Supervisor::new(handle);
             let bus = core::events::EventBus::new();
+            let visualizer = modules::visualizer::setup(bus.clone(), settings.subscribe());
+            app::desktop_effect::setup(
+                handle.clone(),
+                visualizer.desktop_playback(),
+                visualizer.desktop_visibility(),
+            );
             core::events::spawn_resume_detector(bus.clone());
             let hub = ActivityHub::start(handle, &sup);
             let music_events = modules::local_player::event_bridge();
@@ -186,7 +192,6 @@ pub fn run() {
                 settings.subscribe(),
                 player.clone(),
             );
-            let visualizer = modules::visualizer::setup(bus.clone(), settings.subscribe());
             let video = modules::video::setup(
                 handle,
                 db.clone(),
